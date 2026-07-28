@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ cv.candidate.name }} — CV</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+  <main class="cv">
+    <header class="identity">
+      <div class="identity-copy">
+        <h1>{{ cv.candidate.name }}</h1>
+        <p class="headline">{{ cv.candidate.headline }}</p>
+        <p class="contact">
+          <span>{{ cv.candidate.location }}</span>
+          {% if cv.candidate.work_authorization %}<span aria-hidden="true"> | </span><span>{{ cv.candidate.work_authorization }}</span>{% endif %}
+          <span aria-hidden="true"> | </span>
+          <a href="mailto:{{ cv.candidate.email }}">{{ cv.candidate.email }}</a>
+          {% if cv.candidate.phone %}<span aria-hidden="true"> | </span><a href="tel:{{ cv.candidate.phone | replace(' ', '') }}">{{ cv.candidate.phone }}</a>{% endif %}
+          {% for link in cv.candidate.links %}<span aria-hidden="true"> | </span><a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+        </p>
+      </div>
+      {% if cv.candidate.photo_data_uri %}<img class="portrait" src="{{ cv.candidate.photo_data_uri }}" alt="{{ cv.candidate.photo.alt }}">{% endif %}
+    </header>
+
+    {% if cv.summary %}
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Professional Summary</h2>
+      {% for claim in cv.summary %}<p>{{ claim.text }}</p>{% endfor %}
+    </section>
+    {% endif %}
+
+    {% if cv.skills %}
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Area of Expertise</h2>
+      <ul class="expertise-grid">{% for skill in cv.skills %}<li>{{ skill.text }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if cv.experience %}
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      {% for role in cv.experience %}
+      <article class="role">
+        <div class="role-heading">
+          <h3>{{ role.title }}, {{ role.organization }}{% if role.engagement_via %} <span class="via">(via {{ role.engagement_via }})</span>{% endif %}</h3>
+          <p class="dates"><time>{{ role.start }}</time> – <time>{{ role.end }}</time></p>
+        </div>
+        {% if role.location %}<p class="role-meta">{{ role.location }}</p>{% endif %}
+        <ul>
+          {% for bullet in role.bullets %}<li>{{ bullet.text }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if cv.education %}
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      {% for item in cv.education %}
+      <article class="credential">
+        <div class="role-heading">
+          <h3>{{ item.credential }} <span aria-hidden="true">|</span> {{ item.institution }}</h3>
+          {% if item.start or item.end %}<p class="dates">{{ item.start }}{% if item.start and item.end %} – {% endif %}{{ item.end }}</p>{% endif %}
+        </div>
+        {% if item.location %}<p class="role-meta">{{ item.location }}</p>{% endif %}
+        {% if item.details %}<p>{{ item.details }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if cv.technical_skills or cv.languages or cv.certifications %}
+    <section aria-labelledby="additional-heading">
+      <h2 id="additional-heading">Additional Information</h2>
+      <ul class="additional-list">
+        {% if cv.technical_skills %}<li><strong>Technical Skills:</strong> {% for item in cv.technical_skills %}{{ item.text }}{% if not loop.last %}, {% endif %}{% endfor %}.</li>{% endif %}
+        {% if cv.languages %}<li><strong>Languages:</strong> {% for item in cv.languages %}{{ item.text }}{% if not loop.last %}, {% endif %}{% endfor %}.</li>{% endif %}
+        {% if cv.certifications %}<li><strong>Certifications:</strong> {% for item in cv.certifications %}{% if item.url %}<a href="{{ item.url }}">{{ item.display_text }}</a>{% else %}{{ item.display_text }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</li>{% endif %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

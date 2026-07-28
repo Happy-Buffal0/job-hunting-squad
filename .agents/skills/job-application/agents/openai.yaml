@@ -1,0 +1,4 @@
+interface:
+  display_name: "Job Application"
+  short_description: "Build evidence-backed job application packs"
+  default_prompt: "Use $job-application to prepare tailored applications from these job URLs."

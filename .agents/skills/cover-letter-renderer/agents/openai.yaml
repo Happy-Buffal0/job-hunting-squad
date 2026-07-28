@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motivatiebrief Renderer"
+  short_description: "Render evidence-backed motivatiebrieven"
+  default_prompt: "Use $cover-letter-renderer to render my approved motivatiebrief with its candidate context as HTML and PDF."

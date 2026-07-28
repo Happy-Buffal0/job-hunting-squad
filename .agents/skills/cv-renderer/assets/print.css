@@ -1,0 +1,174 @@
+@page {
+  size: A4;
+  margin: 12.5mm;
+}
+
+:root {
+  color: #242424;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: 9.7pt;
+  line-height: 1.2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cv {
+  max-width: 100%;
+}
+
+.identity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8mm;
+  margin-bottom: 2.8mm;
+}
+
+.identity-copy {
+  min-width: 0;
+}
+
+.portrait {
+  width: 24mm;
+  height: 29mm;
+  flex: 0 0 auto;
+  object-fit: cover;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.9mm;
+  color: #004aad;
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin-bottom: 0.8mm;
+  font-size: 15pt;
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.contact {
+  margin-bottom: 0;
+  font-size: 9.25pt;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+section {
+  margin-top: 2.8mm;
+}
+
+h2 {
+  margin-bottom: 1.5mm;
+  border-bottom: 1px solid #004aad;
+  padding-bottom: 0.7mm;
+  color: #004aad;
+  font-size: 11.5pt;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+section > p {
+  margin-bottom: 1.2mm;
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 7mm;
+  row-gap: 0.35mm;
+  margin-bottom: 0;
+  padding-left: 5mm;
+}
+
+.role,
+.credential {
+  margin-bottom: 2mm;
+}
+
+.role-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5mm;
+  break-after: avoid-page;
+}
+
+h3 {
+  margin-bottom: 0.45mm;
+  font-size: 10pt;
+  line-height: 1.15;
+}
+
+.via {
+  font-weight: 700;
+}
+
+.dates {
+  flex: 0 0 auto;
+  margin-bottom: 0.45mm;
+  font-size: 9.5pt;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.role-meta {
+  margin-bottom: 0.55mm;
+  color: #444444;
+  font-size: 9pt;
+  break-after: avoid-page;
+}
+
+ul {
+  margin-bottom: 0;
+  padding-left: 5mm;
+}
+
+li {
+  margin-bottom: 0.3mm;
+  padding-left: 0.2mm;
+  break-inside: avoid-page;
+}
+
+.additional-list {
+  margin-bottom: 0;
+}
+
+@media screen {
+  body {
+    margin: 0 auto;
+    max-width: 210mm;
+    padding: 12.5mm;
+  }
+}

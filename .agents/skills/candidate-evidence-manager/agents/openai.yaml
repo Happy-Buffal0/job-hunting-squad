@@ -1,0 +1,4 @@
+interface:
+  display_name: "Candidate Evidence Manager"
+  short_description: "Enrich approved candidate evidence safely"
+  default_prompt: "Use $candidate-evidence-manager to capture and approve this new candidate evidence."

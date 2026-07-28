@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ letter.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ letter.candidate.name }} - {{ letter.document_title }}</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+  <main class="letter">
+    <header>
+      <h1>{{ letter.document_title }}</h1>
+      <p class="applying-for">{{ letter.candidate.name }}, applying for: {{ letter.applying_for }}</p>
+      <p class="contact">
+        <span>{{ letter.candidate.location }}</span>
+        {% if letter.candidate.work_authorization %}<span aria-hidden="true"> | </span><span>{{ letter.candidate.work_authorization }}</span>{% endif %}
+        <span aria-hidden="true"> | </span><a href="mailto:{{ letter.candidate.email }}">{{ letter.candidate.email }}</a>
+        {% if letter.candidate.phone %}<span aria-hidden="true"> | </span><a href="tel:{{ letter.candidate.phone | replace(' ', '') }}">{{ letter.candidate.phone }}</a>{% endif %}
+        {% for link in letter.candidate.links %}<span aria-hidden="true"> | </span><a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+      </p>
+    </header>
+
+    <article class="body body-{{ letter.density }}">
+      <p class="salutation">{{ letter.body.salutation }}</p>
+      {% for paragraph in letter.body.paragraphs %}<p>{{ paragraph.text }}</p>{% endfor %}
+      <footer class="closing">
+        <p>{{ letter.body.closing.phrase }}<br>{{ letter.body.closing.name }}</p>
+        {% if letter.signature_data_uri %}<img class="signature" src="{{ letter.signature_data_uri }}" alt="Signature of {{ letter.body.closing.name }}">{% endif %}
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

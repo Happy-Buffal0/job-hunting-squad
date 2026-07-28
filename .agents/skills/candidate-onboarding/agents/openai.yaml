@@ -1,0 +1,4 @@
+interface:
+  display_name: "Candidate onboarding"
+  short_description: "Set up private candidate data from an existing CV"
+  default_prompt: "Use $candidate-onboarding to set up my private data folder from my existing CV."

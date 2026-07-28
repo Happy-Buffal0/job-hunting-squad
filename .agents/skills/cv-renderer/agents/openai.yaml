@@ -1,0 +1,4 @@
+interface:
+  display_name: "CV Renderer"
+  short_description: "Render evidence-backed ATS-friendly CVs"
+  default_prompt: "Use $cv-renderer to render my approved CV content as ATS-friendly HTML and PDF."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Application Tracker"
+  short_description: "Track queued URLs, application status, and follow-ups"
+  default_prompt: "Use $application-tracker to inspect my job queue and application pipeline."
