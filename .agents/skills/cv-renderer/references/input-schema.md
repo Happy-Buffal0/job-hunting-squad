@@ -13,7 +13,7 @@ Use this shape:
     "location": "Rotterdam, Netherlands",
     "email": "candidate@example.com",
     "phone": null,
-    "work_authorization": "Authorized to work in the Netherlands — no sponsorship required",
+    "work_authorization": "Authorized to work in the Netherlands - no sponsorship required",
     "links": [{"label": "LinkedIn", "url": "https://www.linkedin.com/in/example"}],
     "photo": null,
     "evidence_ids": ["E-CONTACT-01"]
@@ -61,7 +61,7 @@ Use this shape:
     }
   ],
   "languages": [
-    {"text": "English — Professional", "evidence_ids": ["E-LANG-01"]}
+    {"text": "English - Professional", "evidence_ids": ["E-LANG-01"]}
   ]
 }
 ```
@@ -83,4 +83,6 @@ Rules:
 - Certification `text` should contain the credential name only. Put the awarding organization in
   optional `issuer` metadata; the issuer is intentionally not rendered. For backward compatibility,
   when `text` ends with the supplied issuer, the renderer removes that redundant suffix.
+- Polished HTML and PDF normalize Unicode dash glyphs to the ASCII hyphen without changing the
+  input JSON.
 - Keep evidence IDs out of prose; the template never renders them.

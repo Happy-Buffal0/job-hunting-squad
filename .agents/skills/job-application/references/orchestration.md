@@ -11,8 +11,8 @@ Read this reference after the job brief and evidence map are approved.
    changes locally and return only substantive prose or evidence-selection revisions to the
    responsible writer. Run at most two iterations and stop after the first pass.
 4. Render draft CV and motivatiebrief previews concurrently when available. Check page flow,
-   wrapping, links, and selectable-text order. If a layout change alters meaning or adds a claim,
-   rerun the affected fit check.
+   wrapping, links, selectable-text order, and absence of Unicode dash glyphs in polished output.
+   If a layout change alters meaning or adds a claim, rerun the affected fit check.
 5. After fit and layout corrections, use one fresh independent `application_reviewer`. Pass only
    completed artifacts and contracts. Audit factual support, dates, metrics, duplication, language,
    claim paths, and cross-document consistency.
