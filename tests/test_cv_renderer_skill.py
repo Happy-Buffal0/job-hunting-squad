@@ -17,7 +17,9 @@ def cv_data() -> dict[str, object]:
             "location": "Rotterdam, Netherlands",
             "email": "sean@example.com",
             "phone": None,
-            "work_authorization": "No sponsorship required",
+            "work_authorization": (
+                "Authorized to work in the Netherlands \u2014 no sponsorship required"
+            ),
             "links": [{"label": "LinkedIn", "url": "https://linkedin.com/in/example"}],
             "evidence_ids": ["E-CONTACT"],
         },
@@ -53,7 +55,7 @@ def cv_data() -> dict[str, object]:
                 "evidence_ids": ["E-CERT-2"],
             }
         ],
-        "languages": [{"text": "English — Proficient", "evidence_ids": ["E-LANG"]}],
+        "languages": [{"text": "English \u2014 Proficient", "evidence_ids": ["E-LANG"]}],
     }
 
 
@@ -74,7 +76,10 @@ def test_renderer_creates_linear_html_without_evidence_ids(tmp_path: Path) -> No
     assert html.index("Professional Summary") < html.index("Area of Expertise")
     assert html.index("Area of Expertise") < html.index("Experience")
     assert html.index("Experience") < html.index("Additional Information")
-    assert "No sponsorship required" in html
+    assert "Authorized to work in the Netherlands - no sponsorship required" in html
+    assert "English - Proficient" in html
+    assert "<time>May 2023</time> - <time>May 2024</time>" in html
+    assert not any("\u2010" <= char <= "\u2015" for char in html)
     assert "tel:" not in html
     assert "expertise-grid" in html
     assert "Example Certification</a>;" in html

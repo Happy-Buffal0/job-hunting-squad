@@ -33,6 +33,8 @@ Render only approved candidate content. Never invent or strengthen a claim to im
 - Keep dates after role titles in DOM order even when CSS aligns them to the right.
 - Prefer a compact A4 result, but allow natural pagination; do not shrink text or force one page.
 - Keep evidence IDs in the JSON only. Never render them in the CV.
+- Normalize Unicode dash glyphs to the standard ASCII hyphen in polished HTML and PDF output while
+  preserving input JSON and approved evidence unchanged.
 - Render certification names without a repeated issuer label. Keep an issuer in structured
   metadata when useful, but do not append it to the displayed credential name.
 

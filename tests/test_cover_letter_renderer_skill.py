@@ -19,7 +19,7 @@ RENDERER = (
 def application_data() -> dict[str, object]:
     return {
         "application_id": "APP-TEST-001",
-        "job": {"role": "Business Analyst – Platform", "employer": "Example Bank"},
+        "job": {"role": "Business Analyst \u2013 Platform", "employer": "Example Bank"},
     }
 
 
@@ -59,7 +59,7 @@ def cover_letter_data() -> dict[str, object]:
                     "purpose": "motivation",
                     "text": (
                         "I am applying for the {{ application.job.role }} position at "
-                        "{{ application.job.employer }} with business–IT alignment."
+                        "{{ application.job.employer }} with business\u2013IT alignment."
                     ),
                 }
             ],
@@ -123,8 +123,7 @@ def test_renderer_joins_sources_and_emits_html_and_text(tmp_path: Path) -> None:
     assert "position at Example Bank with business-IT alignment" in html
     assert "Business Analyst - Platform" in plain_text
     assert "business-IT alignment" in plain_text
-    assert "–" not in html
-    assert "—" not in html
+    assert not any("\u2010" <= char <= "\u2015" for char in html)
     assert "body-spacious" in html
     assert "No sponsorship required" in html
     assert "E-TEST-001" not in html

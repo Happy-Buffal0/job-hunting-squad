@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ cv.candidate.name }} — CV</title>
+  <title>{{ cv.candidate.name }} - CV</title>
   <style>{{ css | safe }}</style>
 </head>
 <body>
@@ -45,7 +45,7 @@
       <article class="role">
         <div class="role-heading">
           <h3>{{ role.title }}, {{ role.organization }}{% if role.engagement_via %} <span class="via">(via {{ role.engagement_via }})</span>{% endif %}</h3>
-          <p class="dates"><time>{{ role.start }}</time> – <time>{{ role.end }}</time></p>
+          <p class="dates"><time>{{ role.start }}</time> - <time>{{ role.end }}</time></p>
         </div>
         {% if role.location %}<p class="role-meta">{{ role.location }}</p>{% endif %}
         <ul>
@@ -63,7 +63,7 @@
       <article class="credential">
         <div class="role-heading">
           <h3>{{ item.credential }} <span aria-hidden="true">|</span> {{ item.institution }}</h3>
-          {% if item.start or item.end %}<p class="dates">{{ item.start }}{% if item.start and item.end %} – {% endif %}{{ item.end }}</p>{% endif %}
+          {% if item.start or item.end %}<p class="dates">{{ item.start }}{% if item.start and item.end %} - {% endif %}{{ item.end }}</p>{% endif %}
         </div>
         {% if item.location %}<p class="role-meta">{{ item.location }}</p>{% endif %}
         {% if item.details %}<p>{{ item.details }}</p>{% endif %}

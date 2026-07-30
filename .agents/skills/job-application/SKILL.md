@@ -82,6 +82,8 @@ review, read [references/orchestration.md](references/orchestration.md).
 - Treat HR/ATS scores as transparent heuristics, never as predictions from an employer's actual
   proprietary ATS.
 - Keep evidence IDs in intermediate files; omit them from polished user-facing documents.
+- Use the standard ASCII hyphen in polished CV, motivatiebrief, and outreach output. Normalize
+  Unicode dash glyphs during rendering without rewriting preserved job sources or approved evidence.
 - Write final documents directly to the unified output directory. Never create or relocate files
   through an obsolete output layout.
 - Status-only, outcome, pipeline, history, follow-up, and queue-administration requests are handled

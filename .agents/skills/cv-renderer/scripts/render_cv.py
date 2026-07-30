@@ -4,6 +4,7 @@ import argparse
 import base64
 import json
 import mimetypes
+import re
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,12 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 SKILL_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = SKILL_DIR / "assets"
 REQUIRED_SECTIONS = ("summary", "skills", "experience", "education", "certifications", "languages")
+LONG_DASH = re.compile(r"[\u2010-\u2015]")
+
+
+def polish_display_text(value: str) -> str:
+    """Normalize long dash glyphs in polished CV output."""
+    return LONG_DASH.sub("-", value)
 
 
 def require_text(value: Any, path: str) -> None:
@@ -102,7 +109,7 @@ def validate_input(cv: Any, input_dir: Path | None = None) -> dict[str, Any]:
                 display_text = item["text"].strip()
                 issuer = item.get("issuer")
                 if issuer:
-                    for separator in (", ", " — ", " - "):
+                    for separator in (", ", " \u2014 ", " - "):
                         suffix = f"{separator}{issuer.strip()}"
                         if display_text.casefold().endswith(suffix.casefold()):
                             display_text = display_text[: -len(suffix)].rstrip()
@@ -143,7 +150,7 @@ def render_html(cv: dict[str, Any]) -> str:
     )
     template = environment.get_template("cv.html.j2")
     css = (ASSETS_DIR / "print.css").read_text(encoding="utf-8")
-    return template.render(cv=cv, css=css)
+    return polish_display_text(template.render(cv=cv, css=css))
 
 
 def render_pdf(html: str, output: Path) -> None:

@@ -90,6 +90,10 @@ schema when that skill is installed alongside this one; join role and employer f
 JSON instead of duplicating them in cover-letter metadata. Employer and role claims cite job-brief
 requirement or fact IDs instead of candidate evidence IDs.
 
+Use the standard ASCII hyphen in polished document and outreach prose. Renderers must normalize
+Unicode dash glyphs defensively while leaving preserved sources, evidence, and structured inputs
+unchanged.
+
 ## HR/ATS fit review
 
 `fit-review.json` contains `status` (`pass` or `changes_required`), `iteration` (1 or 2),
