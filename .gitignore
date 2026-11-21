@@ -44,6 +44,7 @@ site/
 *.sqlite3-shm
 *.sqlite3-wal
 .private-staging/
+/tmp/
 
 # Playwright browser cache
 .playwright/
